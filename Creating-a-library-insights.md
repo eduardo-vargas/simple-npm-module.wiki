@@ -69,6 +69,7 @@ Our additions to the package.json should look something like this:
 If we are publishing to a private artifactory, we will want to pass a publishConfig, otherwise it will default to the public npm registry. Each private artifactory will have it's own url, but it will most likely look something like this:
 
 ```javascript
+// package.json
 {
   ...
     "publishConfig": {
@@ -84,12 +85,13 @@ Now that we're developing something projects will consume, we actually have to c
 If there are things we absolutely need for our module to work, we should include them as dependencies, but we often don't want to limit the consumers to a specific version, so we do version ranges, for example: 
 
 ```javascript 
+// package.json
 { 
   ... 
   "dependencies": {
     "library":  "minVersion-we-need - latest", // i.e.: "1.0.0 - latest"
   }
-...
+  ...
 }
 ```
 
