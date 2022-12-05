@@ -99,7 +99,7 @@ If there are things we absolutely need for our module to work, we should include
 
 [NPM - different semvers accepted](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#dependencies)
 
-If there are things that the consumer doesn't **_need_** to have for it to run successfully but are definitely **_nice to haves_**, we move those to **peerDependencies**. These are not automatically added but they alert the developer that package X lists Y as a peerDependency. For example a types library that you leverage locally and potentially re-export, the user doesn't need it but it would definitely be convenient if they installed it.
+If there are things that the consumer **_doesn't need to have_** for it to run successfully but are definitely **_nice to haves_**, we move those to **peerDependencies**. These are not automatically added but they alert the developer that package X lists Y as a peerDependency. For example a types library that you leverage locally and potentially re-export, the user doesn't need it but it would definitely be convenient if they installed it.
 
 Everything else should go into `devDependencies`.
 
