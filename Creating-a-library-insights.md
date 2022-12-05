@@ -65,18 +65,80 @@ Our additions to the package.json should look something like this:
 ```
 **Note: ** all of these are technically optional and the library _could_ work without them, we want to pass them to ensure our library is as robust as possible.
 
-
-
-
 ### publishConfig
+If we are publishing to a private artifactory, we will want to pass a publishConfig, otherwise it will default to the public npm registry. Each private artifactory will have it's own url, but it will most likely look something like this:
 
-### peerDependencies
+```javascript
+{
+  ...
+    "publishConfig": {
+      "registry": "https://artifactory.company.com/artifactory/api/npm/npm-LIBRAY-NAME-release/"
+  },
+  ...
+}
+```
+
+### Dependencies!
+Now that we're developing something projects will consume, we actually have to care about our dependencies structure! 😱
+
+If there are things we absolutely need for our module to work, we should include them as dependencies, but we often don't want to limit the consumers to a specific version, so we do version ranges, for example: 
+
+```javascript 
+{ 
+  ... 
+  "dependencies": {
+    "library":  "minVersion-we-need - latest", // i.e.: "1.0.0 - latest"
+  }
+...
+}
+```
+
+[TS docs dependencies example](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#dependencies)
+
+[NPM - different semvers accepted](https://docs.npmjs.com/cli/v9/configuring-npm/package-json#dependencies)
+
+If there are things that the consumer doesn't **_need_** to have for it to run successfully but are definitely **_nice to haves_**, we move those to **peerDependencies**. These are not automatically added but they alert the developer that package X lists Y as a peerDependency. For example a types library that you leverage locally and potentially re-export, the user doesn't need it but it would definitely be convenient if they installed it.
+
+Everything else should go into `devDependencies`.
+
+### Testing the library
+At this point, our library should be pretty much ready to be shipped, but we don't want to be publishing over and over to ensure things are working as expected, so
+
+- We create a dummy repo that consumes our library, it can be super generic, but we want to be test several things 
+  - Importing and using the different functions
+  - Importing types
+  - IntelliSense
+  - The project builds
+
+- Leverage **linking** in this dummy repo - with linking you're able to tap into the new library directly without needing to publish it every time, once you're satisfied with the experience of the library as a consumer, then you can publish it.
+  - if using yarn, [docs here](https://classic.yarnpkg.com/lang/en/docs/cli/link/)
+  - if using npm, [docs here](https://docs.npmjs.com/cli/v8/commands/npm-link)
+
+
+-----
+# OMG WE DID IT - _technically_ -
+
+Your library should be ready to roll! _But,_ there are some more nice-to-haves we can include to further improve the dev experience of our users. 
 
 
 ## JSDocs for functions
+Even though we are (should be) using typescript, we can add JSDocs to our methods to feed the IntelliSense / Code Introspection tools of the IDE, for example: 
 
-## Docs for storybook + link storybook to gh-pages
+```javascript 
+/**
+ * This method does something really cool and you should definitely use it.
+ */
+export const customMethod = () =>  {
+    // ...
+};
+```
 
-## Dummy repo that consumes the exported library 
-- Link to yarn link + npm link 
+When the developer consumes it, if they hover over the method, our information will appear in the helper dialog.
+
+[Here are some more examples of useful JSDocs](https://jsdoc.app/tags-param.html#parameters-with-properties) - since we are using TS, we don't need include JSDocs for all the params/props since the TS interfaces and types will be used to populate that information, but it's useful to include a quick explanation for methods that will play an important role. 
+
+## Storybook
+If your library is shipping presentational components, leverage [Storybook](https://storybook.js.org/) + [Storybook Docs Addon](https://storybook.js.org/addons/storybook-addon-docs-tabs)
+
+Once you have a robust Storybook that showcases what your library can do, you can add [@storybook-deployer](https://www.npmjs.com/package/@storybook/storybook-deployer#getting-started) to your project and publish your built Storybook to [gh-pages](https://pages.github.com/) where everyone can access it and view how it works (if you're developing in a corporate GitHub instance, gh-pages will inherit the same security the corporate instance has since they share the same server). 
 
