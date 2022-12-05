@@ -1,4 +1,4 @@
-Hello! In this wiki I'll share some insights relevant to publishing your own library; the goal is to cover common pitfalls or gotcha's that might make publishing your own library not a super fun experience as it should be 😉.
+Hello! In this wiki I'll share some insights relevant to publishing your own library; the goal is to cover common pitfalls or gotcha's that might make publishing not a super fun experience as it should be 😉.
 
 ## Webpack config
 First, when bundling we want to have the [library target / library type](https://webpack.js.org/configuration/output/#librarytarget-umd) set to `umd` (this will make your module accessible for other projects through `require` and through `import`). In tandem to this, you will also want to set [globalObject: 'this'](https://webpack.js.org/configuration/output/#outputglobalobject), exposing your library as a global object for consumption.
