@@ -123,7 +123,7 @@ At this point, our library should be pretty much ready to be shipped, but we don
 Your library should be ready to roll! _But,_ there are some more nice-to-haves we can include to further improve the dev experience of our users. 
 
 
-## JSDocs for functions
+## JSDocs
 Even though we are (should be) using typescript, we can add JSDocs to our methods to feed the IntelliSense / Code Introspection tools of the IDE, for example: 
 
 ```javascript 
