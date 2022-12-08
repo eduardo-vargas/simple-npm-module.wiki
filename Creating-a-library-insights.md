@@ -115,6 +115,12 @@ At this point, our library should be pretty much ready to be shipped, but we don
 - Leverage **linking** in this dummy repo - with linking you're able to tap into the new library directly without needing to publish it every time, once you're satisfied with the experience of the library as a consumer, then you can publish it.
   - if using yarn, [docs here](https://classic.yarnpkg.com/lang/en/docs/cli/link/)
   - if using npm, [docs here](https://docs.npmjs.com/cli/v8/commands/npm-link)
+  
+```bash
+ yarn build
+ cd dist
+ yarn link
+```
 
 
 -----
