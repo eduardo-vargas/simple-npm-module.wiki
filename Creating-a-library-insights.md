@@ -118,6 +118,7 @@ At this point, our library should be pretty much ready to be shipped, but we don
   
 ```bash
  yarn build
+ cp package.json /dist
  cd dist
 // if it was already link you must `yarn unlink` first before linking
  yarn link
